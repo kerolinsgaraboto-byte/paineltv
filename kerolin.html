@@ -454,7 +454,7 @@ const AJUSTES = { destaqueSeg: 5, recarregarSeg: 30, zoom: 0.98 };
       <button class="acao" id="baixarHTML" type="button">Baixar HTML atualizado</button>
       <button class="acao primario" id="salvarEditor" type="button">Salvar</button>
     </div>
-    <p class="nota">Sincronização: as TVs consultam o Supabase a cada 5 segundos, sem recarregar a página.</p>
+    <p class="nota">Sincronização automática: ao salvar, as janelas abertas no mesmo navegador recebem um aviso imediato. Todas as TVs e dispositivos consultam o Supabase a cada 1,5 segundo, sem recarregar a página.</p>
   </div>
 </div>
 
@@ -724,6 +724,28 @@ function telasValidas(lista){
 // Configuração pública: nunca colocar service_role ou senha neste arquivo.
 const SUPABASE = {url:"https://ldhcascwfqjilmrsxofh.supabase.co", key:"sb_publishable_YlreRyT-QTq_S3fxvMY5bA_3MKwvIgr"};
 const CACHE_KEY="painel-marista-cloud-v1";
+// Aviso instantâneo entre abas/janelas do mesmo navegador.
+// Em TVs/dispositivos diferentes, a consulta ao Supabase abaixo funciona como
+// fallback e propaga a alteração automaticamente em até ~1,5 segundo.
+const CANAL_SYNC="painel-marista-sync-v1";
+let canalSync=null;
+try{ if("BroadcastChannel" in window) canalSync=new BroadcastChannel(CANAL_SYNC); }catch(e){}
+function avisarJanelas(revision){
+  const aviso={tipo:"painel-atualizado",revision,quando:Date.now()};
+  try{canalSync?.postMessage(aviso);}catch(e){}
+  try{localStorage.setItem(CANAL_SYNC,JSON.stringify(aviso));}catch(e){}
+}
+function receberAvisoSync(){
+  if(editando||salvando){KA.syncStatus="Alteração remota aguardando fechamento do editor";kaDiagnostico();return;}
+  atualizarDados();
+}
+if(canalSync)canalSync.addEventListener("message",e=>{
+  if(e.data?.tipo==="painel-atualizado" && e.data.revision!==revisao)receberAvisoSync();
+});
+window.addEventListener("storage",e=>{
+  if(e.key!==CANAL_SYNC||!e.newValue)return;
+  try{const aviso=JSON.parse(e.newValue);if(aviso?.tipo==="painel-atualizado"&&aviso.revision!==revisao)receberAvisoSync();}catch(err){}
+});
 let revisao=null, snapshotEditor=null, salvando=false, carregado=false;
 const configurado=()=>!SUPABASE.url.includes("SEU-PROJETO")&&!SUPABASE.key.includes("SUA_CHAVE");
 async function api(path, opts={}, token=null){
@@ -759,7 +781,7 @@ async function atualizarDados(){
   }catch(e){KA.syncStatus="Supabase offline/configuração pendente";kaErro("Sincronização",e);}
   finally{sincronizando=false;kaDiagnostico();}
 }
-setInterval(atualizarDados,5000);
+setInterval(atualizarDados,1500);
 
 // Editor público pelo botão de cadeado (sem autenticação).
 let editando = false;
@@ -870,7 +892,10 @@ async function aplicarAlteracoes(){
     if(!Array.isArray(rows)||!rows.length)throw new Error("Outra pessoa alterou o painel. Cancele e abra novamente antes de salvar.");
     revisao=rows[0].revision;guardarCache(rows[0]);snapshotEditor=clone({dados:DADOS,telas:TELAS});
     render();letreiro();montarTelas();atual=-1;mostrar(0);
-    KA.syncStatus="Publicado no Supabase";kaDiagnostico();return true;
+    // Notifica todas as janelas do mesmo navegador imediatamente.
+    // Outras TVs/dispositivos recebem a nova revisão pela consulta periódica ao Supabase.
+    avisarJanelas(revisao);
+    KA.syncStatus="Publicado no Supabase; atualização enviada às janelas";kaDiagnostico();return true;
   }catch(e){alert("Não publicado: "+e.message);return false;}
   finally{salvando=false;$("#salvarEditor").disabled=false;}
 }
