@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Matrículas 2026</title>
+<title>Painel Institucional — Matrículas 2026</title>
 <script>
 /* #####################################################################
    COMO EDITAR OS DADOS
@@ -23,69 +23,32 @@
    DADOS — atualize aqui
    ===================================================================== */
 const DADOS = /*==DADOS-INICIO==*/{
-  "titulo": "Matrículas 2026",
-  "rematricula": {
-    "meta": 2705,
-    "realizado": 2626
-  },
-  "novas": {
-    "meta": 427,
-    "realizado": 379
-  },
-  "segmentos": [
-    {
-      "nome": "Educação Infantil",
-      "meta": 562,
-      "realizado": 451,
-      "somaNoTotal": true
-    },
-    {
-      "nome": "Anos Iniciais",
-      "meta": 746,
-      "realizado": 708,
-      "somaNoTotal": true
-    },
-    {
-      "nome": "Anos Finais",
-      "meta": 975,
-      "realizado": 1036,
-      "somaNoTotal": true
-    },
-    {
-      "nome": "Ensino Médio",
-      "meta": 849,
-      "realizado": 811,
-      "somaNoTotal": true
-    },
-    {
-      "nome": "NAC",
-      "meta": 1510,
-      "realizado": 1300,
-      "somaNoTotal": false
-    },
-    {
-      "nome": "Integral",
-      "meta": 215,
-      "realizado": 180,
-      "somaNoTotal": false
-    },
-    {
-      "nome": "Marista Idiomas",
-      "meta": 290,
-      "realizado": 135,
-      "somaNoTotal": false
-    },
-    {
-      "nome": "Plus",
-      "meta": 100,
-      "realizado": 68,
-      "somaNoTotal": false
-    }
+  titulo: "Painel Institucional — Matrículas 2026",
+  subtitulo: "Colégio Marista Paranaense",
+  atualizadoEm: "25/11/2026",
+  // Digite só META e REALIZADO. Porcentagens, "Faltam" e o total são calculados sozinhos.
+  rematricula: { meta: 2705, realizado: 2626 },
+  novas:       { meta: 427,  realizado: 379  },
+
+  // Ordem na tela: os 4 primeiros formam a coluna 1, os 4 seguintes a coluna 2.
+  // somaNoTotal: true → o segmento entra na "Meta total de matrículas"
+  segmentos: [
+    { nome: "Educação Infantil", meta: 562,  realizado: 451,  somaNoTotal: true  },
+    { nome: "Anos Iniciais",     meta: 746,  realizado: 708,  somaNoTotal: true  },
+    { nome: "Anos Finais",       meta: 975,  realizado: 1036, somaNoTotal: true  },
+    { nome: "Ensino Médio",      meta: 849,  realizado: 811,  somaNoTotal: true  },
+    { nome: "NAC",               meta: 1510, realizado: 1300, somaNoTotal: false },
+    { nome: "Integral",          meta: 215,  realizado: 180,  somaNoTotal: false },
+    { nome: "Marista Idiomas",   meta: 290,  realizado: 135,  somaNoTotal: false },
+    { nome: "Plus",              meta: 100,  realizado: 68,   somaNoTotal: false },
   ],
-  "avisos": [
-    "Bem-vindos ao Colégio Marista Paranaense"
+  // Mensagens do letreiro no rodapé. Deixe vazio [] para não passar nada.
+  // Exemplo: avisos: ["Celebração de Natal dia 04/12 às 19h30", "Outra mensagem"],
+  avisos: [
+    "Celebração de Natal — 04/12, das 19h30 às 23h00, na Quadra G5",
+    "Bem-vindos ao Colégio Marista Paranaense",
+    "Dúvidas? Fale com a secretaria do colégio",
   ],
-  "atualizadoEm": ""
 }/*==DADOS-FIM==*/;
 /* =====================================================================
    TELAS DO LOOP — adicione, remova ou reordene à vontade
@@ -101,20 +64,16 @@ const DADOS = /*==DADOS-INICIO==*/{
          (ex.: src:"campanha.png") ou ser um link https completo.
    ===================================================================== */
 const TELAS = /*==TELAS-INICIO==*/[
-  {
-    "tipo": "painel",
-    "tempo": 120
-  },
-  {
-    "tipo": "imagem",
-    "tempo": 60,
-    "src": "NATAL",
-    "cheia": true
-  }
+  { tipo: "painel", tempo: 120 },
+  { tipo: "imagem", tempo: 60, src: "NATAL", cheia: true },   // Celebração de Natal (arte embutida no fim do arquivo)
+  // { tipo: "imagem", tempo: 15, src: "campanha-irmaos.png", cheia: true },
+  // { tipo: "video",  tempo: "fim", src: "institucional.mp4", cheia: true },
+  // { tipo: "site",   tempo: 30, src: "https://maristapr.my.canva.site/mat26", cheia: true },
 ]/*==TELAS-FIM==*/;
 
-const AJUSTES = { destaqueSeg: 5, recarregarSeg: 30, zoom: 0.98 };
-// recarregarSeg: consulta dados a cada 30 segundos, sem recarregar a página.
+const AJUSTES = { destaqueSeg: 0, recarregarMin: 1, zoom: 0.98 };
+// recarregarMin: consulta em segundo plano a cada 1 minuto; só aplica mudanças reais.
+// destaqueSeg: 0 desativa o destaque rotativo que movimentava a tela a cada 5 segundos.
 // zoom: tamanho do painel na tela (0.98 = 98%). Se a TV cortar as bordas, diminua (ex.: 0.96)
 /* ===================================================================== */
 </script>
@@ -259,9 +218,9 @@ const AJUSTES = { destaqueSeg: 5, recarregarSeg: 30, zoom: 0.98 };
     font-size:4.5vh;font-weight:800;margin-bottom:4vh;animation:pulsa 1.6s ease-in-out infinite}
   #iniciar h2{font-size:5vh;margin-bottom:2vh} #iniciar p{font-size:2.6vh;color:#a9c3e4}
   @keyframes pulsa{50%{transform:scale(1.12);box-shadow:0 0 0 2vh rgba(111,180,238,.15)}}
-  #keepalive{position:fixed;right:2px;top:2px;width:32px;height:18px;opacity:.05;z-index:40;pointer-events:none;object-fit:contain;background:#081a33}
-   #kaDiag{position:fixed;left:8px;bottom:8px;z-index:1000;max-width:95vw;padding:8px 11px;background:#081a33ee;color:#fff;border:1px solid #6fb4ee;border-radius:5px;font:12px/1.4 monospace;white-space:pre-wrap;pointer-events:none}
-   #kaDiag[hidden],#iniciar[hidden]{display:none!important}
+  #keepalive{position:fixed;inset:0;width:100%;height:100%;opacity:1;visibility:visible;pointer-events:none;z-index:0;background:#081a33;border:0;display:block;object-fit:cover}
+  #stage{z-index:1}
+  #painel-reserva{display:none}
   body{background:transparent}
 
   /* Editor administrativo */
@@ -370,12 +329,12 @@ const AJUSTES = { destaqueSeg: 5, recarregarSeg: 30, zoom: 0.98 };
   <div id="prog"></div>
 </div>
 
-<!-- Vídeo minúsculo em loop: faz o Fire TV entender que há mídia tocando e não entrar em ociosidade -->
-<video id="keepalive" muted playsinline loop autoplay preload="auto" aria-hidden="true" tabindex="-1" disablepictureinpicture></video>
-<pre id="kaDiag" hidden aria-live="off"></pre>
-<div id="iniciar" hidden><div class="box"><div class="ok">OK</div>
+<!-- Vídeo auxiliar em tela cheia, atrás do palco; áudio AAC silencioso. -->
+<div id="painel-reserva" hidden></div>
+<video id="keepalive" muted playsinline loop autoplay preload="auto" aria-hidden="true" tabindex="-1"></video>
+<div id="iniciar"><div class="box"><div class="ok">OK</div>
   <h2>Pressione OK no controle para iniciar o painel</h2>
-  <p>O navegador bloqueou a reprodução automática. Pressione OK para liberar o vídeo auxiliar e tentar manter a tela ativa.</p></div></div>
+  <p>Só é preciso fazer isso uma vez. Depois, o painel roda sozinho e mantém a TV ativa.</p></div></div>
 
 
 <button id="editFab" type="button" aria-label="Editar dados" title="Editar dados e campanhas">
@@ -386,7 +345,7 @@ const AJUSTES = { destaqueSeg: 5, recarregarSeg: 30, zoom: 0.98 };
 <div id="editor" role="dialog" aria-modal="true" aria-labelledby="editorTitulo">
   <div class="janela">
     <h2 id="editorTitulo">Área de edição do painel</h2>
-    <p class="intro">Edite indicadores, campanhas e a sequência de telas. Clique em Salvar para publicar no Supabase e atualizar todas as TVs.</p>
+    <p class="intro">Edite indicadores, campanhas e a sequência de telas. As alterações aparecem nesta tela imediatamente. Para distribuir a atualização a outros aparelhos, publique o HTML atualizado no mesmo endereço do painel.</p>
     <div class="tabs">
       <button class="tab sel" data-pane="dados" type="button">Dados e gráficos</button>
       <button class="tab" data-pane="campanhas" type="button">Campanhas futuras</button>
@@ -434,27 +393,19 @@ const AJUSTES = { destaqueSeg: 5, recarregarSeg: 30, zoom: 0.98 };
         <div><label for="campSrc">Ou informe um endereço de imagem (opcional)</label><input id="campSrc" placeholder="https://..."></div>
       </div>
       <button class="acao primario" id="addCampanha" type="button" style="margin-top:12px">Publicar campanha na tela</button>
-      <p class="nota">A imagem compactada será publicada no Supabase e recebida pelas TVs.</p>
+      <p class="nota">A imagem anexada fica guardada neste navegador e sincroniza automaticamente com as outras abas abertas no mesmo navegador. Para compartilhar com outros aparelhos, use “Baixar HTML atualizado” e publique o arquivo no endereço do painel.</p>
       <p class="nota" id="campStatus" aria-live="polite"></p>
     </section>
     <section class="pane" id="pane-telas">
       <p class="nota">Organize a apresentação em sequência. Em cada item, use Editar para alterar seus dados, Substituir para trocar o conteúdo/tipo da tela ou Excluir para removê-lo. O próprio Painel de gráficos também pode ser editado ou substituído.</p>
       <div id="edSlides"></div>
-      <div class="duas" style="margin-top:12px">
-        <div><label for="novoTipo">Tipo de nova tela</label><select id="novoTipo"><option value="imagem">Imagem</option><option value="aviso">Aviso / slide de texto</option><option value="video">Vídeo</option><option value="site">Página web</option><option value="painel">Painel de gráficos</option></select></div>
-        <div><label for="novoTempo">Duração (segundos)</label><input id="novoTempo" type="number" min="1" value="20"></div>
-      </div>
-      <label for="novoSrc">Arquivo ou URL (imagem, vídeo ou site)</label><input id="novoSrc" placeholder="https://... ou arquivo.mp4">
-      <label for="novoTitulo">Título (para slide de aviso)</label><input id="novoTitulo">
-      <label for="novoTexto">Texto (para slide de aviso)</label><textarea id="novoTexto" rows="2"></textarea>
-      <button class="acao" id="addTela" type="button" style="margin-top:10px">+ Adicionar tela à apresentação</button>
     </section>
     <div class="rodape-acoes">
       <button class="acao" id="fecharEditor" type="button">Cancelar</button>
       <button class="acao" id="baixarHTML" type="button">Baixar HTML atualizado</button>
       <button class="acao primario" id="salvarEditor" type="button">Salvar</button>
     </div>
-    <p class="nota">Sincronização automática: ao salvar, as janelas abertas no mesmo navegador recebem um aviso imediato. Todas as TVs e dispositivos consultam o Supabase a cada 1,5 segundo, sem recarregar a página.</p>
+    <p class="nota">Sincronização: esta aba avisa outras abas abertas no mesmo navegador. Os demais dispositivos recebem os dados quando a versão atualizada é publicada no servidor; o painel consulta o endereço periodicamente.</p>
   </div>
 </div>
 
@@ -462,9 +413,8 @@ const AJUSTES = { destaqueSeg: 5, recarregarSeg: 30, zoom: 0.98 };
 
 const $ = s => document.querySelector(s);
 const nf = n => String(Math.round(n));
-const painelBase = $("#tela-painel");
 const pc = (r,m) => m ? r/m*100 : 0;
-const pf = p => Math.round(p) + "%";
+const pf = p => p.toLocaleString("pt-BR",{minimumFractionDigits:1,maximumFractionDigits:1}) + "%";
 const cor = p => p>=100 ? "var(--ok)" : p>=90 ? "var(--sky)" : p>=70 ? "var(--warn)" : "var(--low)";
 
 function contar(el, alvo, ms=1800){
@@ -473,16 +423,16 @@ function contar(el, alvo, ms=1800){
     el.textContent = nf(Math.round(alvo*e)); if(k<1) requestAnimationFrame(f); })(t0);
 }
 
-function render(){
+function render(animar=false){
   const D = DADOS;
   const somam = D.segmentos.filter(s=>s.somaNoTotal);
   const T = { meta: somam.reduce((a,s)=>a+(+s.meta||0),0), realizado: somam.reduce((a,s)=>a+(+s.realizado||0),0) };
   const pT = pc(T.realizado,T.meta);
   $("#titulo").textContent = D.titulo;
   $("#subtitulo").textContent = D.subtitulo || "";
-  $("#upd").textContent = D.atualizadoEm ? "Atualizado em " + D.atualizadoEm : "";
+  $("#upd").textContent = "Atualizado em " + D.atualizadoEm;
   const v = {meta:T.meta, real:T.realizado, falta:Math.max(T.meta-T.realizado,0)};
-  document.querySelectorAll("[data-n]").forEach(el=>contar(el, v[el.dataset.n]));
+  document.querySelectorAll("[data-n]").forEach(el=>{ if(animar) contar(el,v[el.dataset.n]); else el.textContent=nf(v[el.dataset.n]); });
   $("#pTotal").textContent = Math.round(pT) + "%";
   $("#barTxt").innerHTML = "<b>" + pf(pT) + "</b> da meta atingida";
   $("#metaTxt").textContent = nf(T.meta);
@@ -492,15 +442,15 @@ function render(){
       <div class="row2"><div><div class="l">Meta</div><div class="v">${nf(o.meta)}</div></div>
       <div><div class="l">Realizado</div><div class="v">${nf(o.realizado)}</div></div></div>
       <div class="foot"><span class="l">Já realizado</span><span class="p">${pf(p)}</span></div>
-      <div class="sbar"><i data-w="${Math.min(p,100)}"></i></div>`; };
+      <div class="sbar"><i data-w="${Math.min(p,100)}" style="width:${animar?0:Math.min(p,100)}%"></i></div>`; };
   $("#remat").innerHTML = mini("Rematrícula", D.rematricula);
   $("#novas").innerHTML = mini("Matrículas novas", D.novas);
 
   $("#grid").innerHTML = D.segmentos.map(({nome:n,realizado:r,meta:m})=>{ r=+r||0; m=+m||0; const p = pc(r,m);
     return `<div class="seg">
       <div class="top"><div class="n">${esc(n)}</div><div class="p" style="color:${p>=100?'var(--ok)':'var(--ink)'}">${pf(p)}</div></div>
-      <div><div class="s"><span><b>${nf(r)}</b> realizados · meta ${nf(m)}</span>${p>=100?'<span class="badge" role="img" aria-label="Meta atingida" title="Meta atingida">🏅</span>':''}</div>
-      <div class="sbar"><i data-w="${Math.min(p,100)}" style="background:${cor(p)}"></i></div></div></div>`; }).join("");
+      <div><div class="s"><span><b>${nf(r)}</b> realizados · meta ${nf(m)}</span>${p>=100?'<span class="badge">✓ META BATIDA</span>':''}</div>
+      <div class="sbar"><i data-w="${Math.min(p,100)}" style="background:${cor(p)};width:${animar?0:Math.min(p,100)}%"></i></div></div></div>`; }).join("");
 
   requestAnimationFrame(()=>setTimeout(()=>{
     $("#arc").style.strokeDashoffset = 326.7*(1-Math.min(pT,100)/100);
@@ -512,24 +462,22 @@ function render(){
 /* ---------- Carrossel ---------- */
 const esc = s => String(s??"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 function montarTelas(){
-  const box = $("#telas"), painel = painelBase;
-  clearTimeout(timer);
-  box.querySelectorAll("video").forEach(v=>{v.onended=null;v.onerror=null;v.pause();});
-  painel.remove(); box.innerHTML = "";
-  painel.className="tela";
-  // Mantém o painel original acessível ao render(), mesmo se removido da sequência.
-  let estacionamento=$("#painelReserva");
-  if(!estacionamento){estacionamento=document.createElement("div");estacionamento.id="painelReserva";estacionamento.hidden=true;$("#stage").appendChild(estacionamento);}
-  estacionamento.appendChild(painel);
+  const box = $("#telas"), painel = $("#tela-painel");
+  $("#painel-reserva").appendChild(painel); painel.classList.remove("on","cheia","ajustar");
+  box.innerHTML = "";
   TELAS.forEach((t,i)=>{
     let el;
     if(t.tipo==="painel"){ el = painel; }
     else{
       el = document.createElement("section"); el.className = "tela";
-      const fonte = t.src==="NATAL" ? ARTE_NATAL : fonteSegura(t.src,t.tipo);
-      if(t.tipo==="imagem") {const fundo=document.createElement("div");fundo.className="blur";fundo.style.backgroundImage="url("+JSON.stringify(fonte||"")+")";const img=document.createElement("img");img.alt="";img.src=fonte||"";el.append(fundo,img);}
-      else if(t.tipo==="video") el.innerHTML = `<video src="${esc(fonte)}" muted playsinline preload="auto"></video>`;
-      else if(t.tipo==="site") el.dataset.src = fonte;  // carrega só quando for exibir
+      const src=t.src==="NATAL"?ARTE_NATAL:t.src;
+      if(t.tipo==="imagem") {
+        const blur=document.createElement("div"); blur.className="blur";
+        const img=document.createElement("img"); img.alt=""; img.src=src||"";
+        blur.style.backgroundImage=`url(${JSON.stringify(src||"")})`; el.append(blur,img);
+      }
+      else if(t.tipo==="video") el.innerHTML = `<video src="${esc(t.src)}" muted playsinline preload="auto"></video>`;
+      else if(t.tipo==="site") el.dataset.src = t.src;  // carrega só quando for exibir
       else if(t.tipo==="aviso") el.innerHTML = `<div class="aviso-t">${t.tag?`<span class="tg">${esc(t.tag)}</span>`:""}
           <h2>${esc(t.titulo)}</h2><p>${esc(t.texto)}</p></div>`;
     }
@@ -540,37 +488,29 @@ function montarTelas(){
   $("#dots").innerHTML = TELAS.length>1 ? TELAS.map(()=>"<i></i>").join("") : "";
 }
 
-let atual = -1, t0 = 0, dur = 0, timer = null;
-// Reinicia a sequência a cada 24 horas; ao chegar à última tela, mostrar() também
-// volta naturalmente à primeira, mantendo a apresentação em loop durante o dia.
-const CICLO_APRESENTACAO_24H = 24 * 60 * 60 * 1000;
-setInterval(()=>{ if(TELAS.length){ clearTimeout(timer); mostrar(0); } }, CICLO_APRESENTACAO_24H);
+let atual = -1, t0 = 0, dur = 0, timer = null, painelJaExibido=false;
+// A apresentação já retorna à primeira tela naturalmente.
 function mostrar(i){
   const els = document.querySelectorAll("#telas > .tela"), n = els.length; if(!n) return;
   const ant = els[atual]; atual = (i+n)%n;
   const t = TELAS[atual], el = els[atual];
   // pausa vídeo e descarrega site da tela anterior
-  if(ant && ant!==el){ const v = ant.querySelector("video"); if(v){v.onended=null;v.onerror=null;v.pause();}
+  if(ant && ant!==el){ const v = ant.querySelector("video"); if(v) v.pause();
     if(ant.dataset.src) setTimeout(()=>{ if(!ant.classList.contains("on")) ant.innerHTML=""; }, 1000); }
   els.forEach(e=>e.classList.toggle("on", e===el));
   document.querySelectorAll(".dots i").forEach((d,k)=>d.classList.toggle("on",k===atual));
-  if(t.tipo==="painel") reanimar();
+  if(t.tipo==="painel" && !painelJaExibido){ painelJaExibido=true; reanimar(); }
   if(el.dataset.src && !el.querySelector("iframe")){
     const sep = el.dataset.src.includes("?")?"&":"?";
-    el.innerHTML = `<iframe src="${esc(el.dataset.src+sep+"t="+Date.now())}" sandbox="allow-scripts allow-forms allow-presentation" allow="autoplay; fullscreen"></iframe>`;
+    el.innerHTML = `<iframe src="${esc(el.dataset.src+sep+"t="+Date.now())}" allow="autoplay; fullscreen"></iframe>`;
   }
   clearTimeout(timer);
   const v = el.querySelector("video");
-  if(v){try{v.currentTime=0;}catch(e){} }
+  if(v){ v.currentTime = 0; v.play().catch(()=>{}); }
   if(t.tipo==="video" && t.tempo==="fim" && v){
-    dur = 0;
-    const avancar=()=>{if(el.classList.contains("on") && el.parentElement===$("#telas")) mostrar(atual+1);};
-    v.onended=avancar; v.onerror=avancar;
-    // Se o vídeo não carregar ou não iniciar, não bloqueia o painel.
-    timer=setTimeout(()=>{if(v.paused || !v.currentTime) avancar();},15000);
-    v.play().catch(avancar);
+    dur = 0; v.onended = ()=>mostrar(atual+1);
+    v.onerror = ()=>mostrar(atual+1);
   } else {
-    if(v) v.play().catch(e=>console.warn("Vídeo de campanha:",e));
     // Cada tela, inclusive campanhas, permanece pelo tempo configurado e avança sozinha.
     dur = Math.max(1, Number(t.tempo) || 15)*1000;
     timer = setTimeout(()=>mostrar(atual+1), dur);
@@ -580,7 +520,7 @@ function mostrar(i){
 function reanimar(){
   document.querySelectorAll("#tela-painel [data-w]").forEach(b=>b.style.width="0");
   $("#arc").style.strokeDashoffset = 326.7; $("#barTotal").style.width = "0";
-  render();
+  render(true);
 }
 (function barra(){
   const els = document.querySelectorAll("#telas > .tela"), el = els[atual];
@@ -590,30 +530,26 @@ function reanimar(){
   requestAnimationFrame(barra);
 })();
 document.addEventListener("keydown", e=>{
-  if(editando || !$("#iniciar").hidden) return;
   if(e.key==="ArrowRight"){ mostrar(atual+1); e.preventDefault(); }
   if(e.key==="ArrowLeft"){ mostrar(atual-1); e.preventDefault(); }
 });
 
 /* Destaque rotativo nos segmentos (movimento suave na tela) */
 let hi = -1;
-setInterval(()=>{ const s = document.querySelectorAll(".seg"); if(!s.length) return;
+if(AJUSTES.destaqueSeg>0) setInterval(()=>{ const s = document.querySelectorAll(".seg"); if(!s.length) return;
   s.forEach(e=>e.classList.remove("hl")); hi = (hi+1)%s.length; s[hi].classList.add("hl");
 }, AJUSTES.destaqueSeg*1000);
 
 /* Letreiro */
-let ai = 0, animLetreiro=null, timerLetreiro=null;
+let ai = 0, tickerAnim=null, tickerTimer=null;
 function letreiro(){
-  if(animLetreiro){animLetreiro.onfinish=null;animLetreiro.cancel();animLetreiro=null;}
-  clearTimeout(timerLetreiro);
+  clearTimeout(tickerTimer); if(tickerAnim){tickerAnim.onfinish=null;tickerAnim.cancel();tickerAnim=null;}
   const el = $("#tk"), box = el.parentElement;
-  if(!DADOS.avisos || !DADOS.avisos.length){ el.textContent = ""; timerLetreiro=setTimeout(letreiro, 60000); return; }
+  if(!DADOS.avisos || !DADOS.avisos.length){ el.textContent = ""; tickerTimer=setTimeout(letreiro, 60000); return; }
   el.textContent = DADOS.avisos[ai++ % DADOS.avisos.length];
   const dist = box.clientWidth + el.clientWidth, dur = dist / (box.clientWidth/14) * 1000;
-  if(!box.clientWidth){timerLetreiro=setTimeout(letreiro,1000);return;}
-  if(typeof el.animate!=="function"){el.style.left="0";timerLetreiro=setTimeout(letreiro,14000);return;}
-  animLetreiro=el.animate([{transform:"translate(0,-50%)"},{transform:`translate(${-dist}px,-50%)`}],{duration:dur,easing:"linear"});
-  animLetreiro.onfinish=letreiro;
+  tickerAnim=el.animate([{transform:"translate(0,-50%)"},{transform:`translate(${-dist}px,-50%)`}],{duration:dur,easing:"linear"})
+    .onfinish = letreiro;
 }
 
 /* Relógio */
@@ -621,184 +557,128 @@ function tick(){ const d = new Date();
   $("#hora").textContent = d.toLocaleTimeString("pt-BR",{hour:"2-digit",minute:"2-digit"});
   $("#data").textContent = d.toLocaleDateString("pt-BR",{weekday:"long",day:"2-digit",month:"long"}); }
 
-/* Anti-ociosidade V2 — vídeo real contínuo + Wake Lock + monitoramento.
-   O navegador e o sistema operacional podem negar ou suspender estes recursos. */
-const KA = {wake:null,wakePending:false,playPending:false,started:false,lastTime:0,lastAdvance:0,
-  lastReload:0,lastError:"",wakeStatus:"aguardando",syncStatus:"aguardando",recoveries:0,blocked:false,ready:false};
-const modoDiag=new URLSearchParams(location.search).has("diagnostico");
-function kaErro(tipo,e){
-  const msg=tipo+": "+(e?.name||"Erro")+" "+(e?.message||"");
-  if(KA.lastError!==msg) console.warn("[Painel anti-standby]",msg);
-  KA.lastError=msg;
-}
-function kaDiagnostico(){
-  if(!modoDiag)return;
-  const v=$("#keepalive"), d=$("#kaDiag");d.hidden=false;
-  const ativo=KA.started&&!v.paused&&!v.ended&&!v.error&&performance.now()-KA.lastAdvance<15000;
-  d.textContent=["ANTI-STANDBY | "+(ativo?"VÍDEO ATIVO":"VÍDEO NÃO CONFIRMADO"),
-    "Vídeo: "+v.currentTime.toFixed(2)+" / "+(Number.isFinite(v.duration)?v.duration.toFixed(2):"?")+" s | paused="+v.paused,
-    "Wake Lock: "+KA.wakeStatus+" | página: "+document.visibilityState,
-    "Recuperações: "+KA.recoveries+" | atualização: "+KA.syncStatus,
-    "Último erro: "+(KA.lastError||"nenhum")].join("\n");
-}
-function kaAvanco(){
-  const v=$("#keepalive");
-  if(Math.abs(v.currentTime-KA.lastTime)>.03){KA.lastTime=v.currentTime;KA.lastAdvance=performance.now();KA.started=true;}
-}
-function kaMediaSession(){
-  try{if("mediaSession" in navigator){
-    if(typeof MediaMetadata!=="undefined")navigator.mediaSession.metadata=new MediaMetadata({title:"Painel de Matrículas",artist:"Colégio Marista Paranaense"});
+/* Anti-ociosidade: mídia contínua + Wake Lock (quando suportado). */
+let wl=null, wlPending=false, liberado=false, gesto=false, playPending=false;
+let ultimoT=-1, ultimoAvanco=0, ultimaRecarga=0, ultimoFrame=-1;
+function mediaAtiva(){
+  if(!("mediaSession" in navigator)) return;
+  try{
+    navigator.mediaSession.metadata=new MediaMetadata({title:"Painel Institucional",artist:"Colégio Marista Paranaense"});
     navigator.mediaSession.playbackState="playing";
-  }}catch(e){kaErro("Sessão de mídia",e);}
+  }catch(e){console.debug("Media Session:",e);}
 }
-async function kaPlay(gesto=false){
-  if(!KA.ready||document.hidden||KA.playPending)return;
-  if(KA.blocked&&!gesto)return;
-  const v=$("#keepalive");v.muted=true;v.volume=0;v.loop=true;
-  if(!v.paused&&!v.ended&&!v.error){$("#iniciar").hidden=true;return;}
-  KA.playPending=true;
+async function pedirWake(){
+  if(document.hidden || wlPending || (wl && !wl.released) || !("wakeLock" in navigator)) return;
+  wlPending=true;
+  try{const lock=await navigator.wakeLock.request("screen");wl=lock;
+      lock.addEventListener("release",()=>{if(wl===lock)wl=null;});}
+  catch(e){console.debug("Wake Lock indisponível:",e.message);}
+  finally{wlPending=false;}
+}
+async function tocarAuxiliar(comGesto=false){
+  const v=$("#keepalive"); if(!v || playPending) return false;
+  playPending=true;
   try{
-    await v.play();KA.blocked=false;KA.lastAdvance=performance.now();KA.lastTime=v.currentTime;
-    $("#iniciar").hidden=true;kaMediaSession();
+    v.loop=true; v.muted=!gesto; v.volume=gesto?1:0;
+    await v.play();
+    if(gesto){liberado=true;$("#iniciar").style.display="none";}
+    mediaAtiva(); return true;
   }catch(e){
-    kaErro("Reprodução",e);
-    if(e.name==="NotAllowedError"){KA.blocked=true;if(!KA.started)$("#iniciar").hidden=false;}
-  }finally{KA.playPending=false;kaDiagnostico();}
+    console.warn("Reprodução auxiliar:",e.message);
+    if(comGesto || !liberado){liberado=false;$("#iniciar").style.display="flex";}
+    return false;
+  }finally{playPending=false;}
 }
-async function kaWake(){
-  if(!KA.ready||document.hidden||KA.wakePending||(KA.wake&&!KA.wake.released))return;
-  if(!("wakeLock" in navigator)){KA.wakeStatus="não disponível neste navegador/contexto";kaDiagnostico();return;}
-  KA.wakePending=true;
-  try{
-    const lock=await navigator.wakeLock.request("screen");KA.wake=lock;KA.wakeStatus="ativo";
-    lock.addEventListener("release",()=>{if(KA.wake===lock){KA.wake=null;KA.wakeStatus="liberado";kaDiagnostico();}});
-    if(lock.released){KA.wake=null;KA.wakeStatus="liberado";}
-  }catch(e){KA.wakeStatus="negado/indisponível";kaErro("Wake Lock",e);}
-  finally{KA.wakePending=false;kaDiagnostico();}
+function liberar(){
+  if(liberado && !$("#keepalive").paused) return;
+  gesto=true;
+  // play() é chamado diretamente durante a interação para liberar áudio.
+  tocarAuxiliar(true); pedirWake();
 }
-function kaRecuperar(){
-  if(!KA.ready||document.hidden||KA.blocked||performance.now()-KA.lastReload<15000)return;
-  const v=$("#keepalive");KA.lastReload=performance.now();KA.lastAdvance=KA.lastReload;KA.recoveries++;
-  // Só recarrega o vídeo auxiliar, jamais a página inteira.
-  v.load();kaPlay();kaDiagnostico();
+async function acordado(){
+  pedirWake(); const v=$("#keepalive"); if(!v || document.hidden)return;
+  if(v.paused || v.ended || (gesto && v.muted)) await tocarAuxiliar();
 }
-function kaMonitor(){
-  if(!KA.ready||document.hidden)return;
-  const v=$("#keepalive");kaAvanco();
-  if(!KA.blocked){
-    if(v.error)kaRecuperar();
-    else if(v.paused||v.ended){kaPlay();if(performance.now()-KA.lastAdvance>15000)kaRecuperar();}
-    else if(performance.now()-KA.lastAdvance>15000)kaRecuperar();
+function vigiarVideo(){
+  const v=$("#keepalive"); if(!v || document.hidden || !gesto)return;
+  const agora=performance.now();
+  const frames=typeof v.getVideoPlaybackQuality==="function"?v.getVideoPlaybackQuality().totalVideoFrames:-1;
+  if(Math.abs(v.currentTime-ultimoT)>.015 || (frames>=0 && frames!==ultimoFrame)){
+    ultimoAvanco=agora;ultimoT=v.currentTime;ultimoFrame=frames;
   }
-  kaDiagnostico();
+  if(v.paused || v.ended) tocarAuxiliar();
+  if((v.error || agora-ultimoAvanco>15000) && agora-ultimaRecarga>20000 && !playPending){
+    ultimaRecarga=agora;ultimoAvanco=agora;ultimoFrame=-1;ultimoT=-1;
+    console.warn("Recuperando vídeo auxiliar");v.load();tocarAuxiliar();
+  }
 }
-function liberar(){KA.blocked=false;kaPlay(true);kaWake();}
-function acordado(){kaPlay();kaWake();kaDiagnostico();}
 document.addEventListener("keydown",liberar,true);
 document.addEventListener("click",liberar,true);
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){KA.lastAdvance=performance.now();acordado();}});
-window.addEventListener("pageshow",acordado);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){ultimoAvanco=performance.now();acordado();}});
 window.addEventListener("focus",acordado);
-window.addEventListener("online",()=>{acordado();atualizarDados();});
-setInterval(kaMonitor,5000);
-setInterval(kaWake,10000);
+setInterval(acordado,10000);
+setInterval(vigiarVideo,5000); // watchdog de mídia, não atualiza o dashboard.
 
-// Atualização periódica de dados, sem reiniciar a apresentação se nada mudou.
-const assinatura=obj=>{const x=JSON.stringify(obj);let h=2166136261;for(let i=0;i<x.length;i++)h=Math.imul(h^x.charCodeAt(i),16777619);return (h>>>0).toString(16);};
-let versaoPublicada=assinatura([DADOS,TELAS]);
-let sincronizando=false;
+// Consulta silenciosa do HTML publicado. Não recarrega a página nem o vídeo.
+// A versão publicada é comparada com a última versão recebida, não com edições locais.
+const serial = x => JSON.stringify(x);
+let publicadoDados=serial(DADOS), publicadoTelas=serial(TELAS), consultando=false;
 function extrairConstante(texto,inicio,fim){
   const a=texto.indexOf(inicio), b=texto.indexOf(fim,a+inicio.length);
   if(a<0||b<=a)return null;
-  return JSON.parse(texto.slice(a+inicio.length,b).trim());
+  // Aceita o formato literal original e o JSON exportado, sem executar código remoto.
+  const bruto=texto.slice(a+inicio.length,b);
+  const tokens=bruto.match(/"(?:\\.|[^"\\])*"|\/\/[^\r\n]*|\/\*[\s\S]*?\*\/|[A-Za-z_$][\w$]*|-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?|[{}\[\]:,]|[^\s]/g)||[];
+  const limpos=tokens.filter(t=>!t.startsWith("//")&&!t.startsWith("/*"));
+  const json=limpos.map((t,i)=>{
+    if(t==="," && ["}","]"].includes(limpos[i+1]))return "";
+    if(/^[A-Za-z_$][\w$]*$/.test(t) && limpos[i+1]===":")return JSON.stringify(t);
+    return t;
+  }).join(" ");
+  return JSON.parse(json);
 }
-function fonteSegura(src,tipo){
-  if(typeof src!=="string"||!src.trim())return "";
-  if(tipo==="imagem"&&/^data:image\/(png|jpeg|webp|gif);base64,[a-z0-9+/=]+$/i.test(src))return src;
-  try{const u=new URL(src,location.href);return u.protocol==="https:"||u.protocol==="http:"?u.href:"";}catch(e){return "";}
+function aplicarRecebido(dados,telas){
+  const mudouDados=dados && Array.isArray(dados.segmentos) && serial(dados)!==serial(DADOS);
+  const mudouTelas=Array.isArray(telas) && telas.length>0 && serial(telas)!==serial(TELAS);
+  if(mudouDados){
+    const avisosAntes=serial(DADOS.avisos);Object.assign(DADOS,dados);render(false);
+    if(avisosAntes!==serial(DADOS.avisos)){ai=0;letreiro();}
+  }
+  if(mudouTelas){
+    const anterior=TELAS[atual], idx=telas.findIndex(t=>serial(t)===serial(anterior));
+    TELAS.splice(0,TELAS.length,...telas);montarTelas();atual=-1;mostrar(idx>=0?idx:0);
+  }
 }
-function telasValidas(lista){
-  if(!Array.isArray(lista)||!lista.length)return false;
-  return lista.every(t=>t&&["painel","imagem","video","site","aviso"].includes(t.tipo))&&lista.filter(t=>t.tipo==="painel").length<=1;
-}
-// Configuração pública: nunca colocar service_role ou senha neste arquivo.
-const SUPABASE = {url:"https://ldhcascwfqjilmrsxofh.supabase.co", key:"sb_publishable_YlreRyT-QTq_S3fxvMY5bA_3MKwvIgr"};
-const CACHE_KEY="painel-marista-cloud-v1";
-// Aviso instantâneo entre abas/janelas do mesmo navegador.
-// Em TVs/dispositivos diferentes, a consulta ao Supabase abaixo funciona como
-// fallback e propaga a alteração automaticamente em até ~1,5 segundo.
-const CANAL_SYNC="painel-marista-sync-v1";
-let canalSync=null;
-try{ if("BroadcastChannel" in window) canalSync=new BroadcastChannel(CANAL_SYNC); }catch(e){}
-function avisarJanelas(revision){
-  const aviso={tipo:"painel-atualizado",revision,quando:Date.now()};
-  try{canalSync?.postMessage(aviso);}catch(e){}
-  try{localStorage.setItem(CANAL_SYNC,JSON.stringify(aviso));}catch(e){}
-}
-function receberAvisoSync(){
-  if(editando||salvando){KA.syncStatus="Alteração remota aguardando fechamento do editor";kaDiagnostico();return;}
-  atualizarDados();
-}
-if(canalSync)canalSync.addEventListener("message",e=>{
-  if(e.data?.tipo==="painel-atualizado" && e.data.revision!==revisao)receberAvisoSync();
-});
-window.addEventListener("storage",e=>{
-  if(e.key!==CANAL_SYNC||!e.newValue)return;
-  try{const aviso=JSON.parse(e.newValue);if(aviso?.tipo==="painel-atualizado"&&aviso.revision!==revisao)receberAvisoSync();}catch(err){}
-});
-let revisao=null, snapshotEditor=null, salvando=false, carregado=false;
-const configurado=()=>!SUPABASE.url.includes("SEU-PROJETO")&&!SUPABASE.key.includes("SUA_CHAVE");
-async function api(path, opts={}, token=null){
-  if(!configurado())throw new Error("Configure a URL e a chave pública do Supabase.");
-  const ctrl=new AbortController(), timeout=setTimeout(()=>ctrl.abort(),12000);
-  try{
-    const headers={apikey:SUPABASE.key,"Content-Type":"application/json",...opts.headers};
-    if(token)headers.Authorization="Bearer "+token;
-    const r=await fetch(SUPABASE.url.replace(/\/$/,"")+path,{...opts,headers,signal:ctrl.signal,cache:"no-store"});
-    const txt=await r.text();let data;try{data=JSON.parse(txt);}catch(e){data=txt;}
-    if(!r.ok)throw new Error(data?.message||data?.msg||data?.error_description||("HTTP "+r.status));
-    return data;
-  }finally{clearTimeout(timeout);}
-}
-function aplicarEstado(d,t){
-  const md=JSON.stringify(DADOS)!==JSON.stringify(d),mt=JSON.stringify(TELAS)!==JSON.stringify(t);
-  Object.keys(DADOS).forEach(k=>{if(!(k in d))delete DADOS[k];});Object.assign(DADOS,d);
-  if(mt){TELAS.splice(0,TELAS.length,...t);montarTelas();atual=-1;mostrar(0);}
-  if(md){render();letreiro();}
-}
-function guardarCache(row){try{localStorage.setItem(CACHE_KEY,JSON.stringify(row));}catch(e){}}
 async function atualizarDados(){
-  if(sincronizando||editando||salvando)return;
-  sincronizando=true;
+  if(consultando||editando||location.protocol==="file:")return;
+  consultando=true;
   try{
-    const rows=await api("/rest/v1/painel_estado?id=eq.1&select=revision,dados,telas");
-    if(editando||salvando)return;
-    if(!rows.length){revisao=null;carregado=true;KA.syncStatus="Banco vazio; primeiro salvamento necessário";return;}
-    const row=rows[0];
-    if(!row.dados?.segmentos||!row.dados.rematricula||!row.dados.novas||!telasValidas(row.telas))throw new Error("Estado remoto inválido");
-    if(row.revision!==revisao||JSON.stringify(row.dados)!==JSON.stringify(DADOS)||JSON.stringify(row.telas)!==JSON.stringify(TELAS)){aplicarEstado(row.dados,row.telas);revisao=row.revision;guardarCache(row);}
-    carregado=true;KA.syncStatus="Supabase OK "+new Date().toLocaleTimeString("pt-BR");
-  }catch(e){KA.syncStatus="Supabase offline/configuração pendente";kaErro("Sincronização",e);}
-  finally{sincronizando=false;kaDiagnostico();}
+    const url=new URL(location.href);url.search="";url.hash="";url.searchParams.set("atualizacao",Date.now());
+    const resp=await fetch(url.href,{cache:"no-store"});if(!resp.ok)return;
+    const txt=await resp.text();
+    const novo=extrairConstante(txt,"/*==DADOS-INICIO==*/","/*==DADOS-FIM==*/");
+    const telas=extrairConstante(txt,"/*==TELAS-INICIO==*/","/*==TELAS-FIM==*/");
+    if(editando)return;
+    const md=novo && Array.isArray(novo.segmentos) && serial(novo)!==publicadoDados;
+    const mt=Array.isArray(telas)&&telas.length>0&&serial(telas)!==publicadoTelas;
+    if(!md&&!mt)return;
+    aplicarRecebido(md?novo:null,mt?telas:null);
+    if(md)publicadoDados=serial(novo);if(mt)publicadoTelas=serial(telas);
+    try{localStorage.setItem("painel-matr-2026",JSON.stringify({DADOS,TELAS,salvoEm:Date.now(),publicadoDados,publicadoTelas}));}catch(e){}
+  }catch(e){console.warn("Consulta de atualização:",e.message);}
+  finally{consultando=false;}
 }
-setInterval(atualizarDados,1500);
+setInterval(atualizarDados,AJUSTES.recarregarMin*60000);
 
-// Editor público pelo botão de cadeado (sem autenticação).
+// Editor protegido pelo botão de cadeado.
 let editando = false;
 const clone = obj => JSON.parse(JSON.stringify(obj));
-async function abrirEditor(){
-  if(editando||salvando)return;
-  if(sincronizando){alert("Sincronizando. Abra o cadeado novamente em alguns segundos.");return;}
-  carregado=false;await atualizarDados();
-  if(!carregado||revisao===null){alert("Não foi possível consultar o banco. Verifique a conexão.");return;}
-  snapshotEditor=clone({dados:DADOS,telas:TELAS});editando=true;
-  $("#editor").classList.add("aberto");preencherEditor();
+function abrirEditor(){
+  editando = true;
+  $("#editor").classList.add("aberto");
+  preencherEditor();
 }
-function fecharEditor(){
-  if(salvando)return;
-  if(snapshotEditor)aplicarEstado(snapshotEditor.dados,snapshotEditor.telas);
-  snapshotEditor=null;$("#editor").classList.remove("aberto");editando=false;atualizarDados();
-}
+function fecharEditor(){ $("#editor").classList.remove("aberto"); editando=false; }
 function preencherEditor(){
   $("#edTitulo").value=DADOS.titulo||"";
   $("#edSubtitulo").value=DADOS.subtitulo||"";
@@ -837,32 +717,18 @@ function desenharSlides(){
   TELAS.forEach((t,i)=>{
     const div=document.createElement("div"); div.className="slide";
     const desc=t.tipo==="aviso"?(t.titulo||"Slide de aviso"):t.tipo==="painel"?"Painel de gráficos":(t.src||"Sem arquivo");
-    div.innerHTML=`<div style="min-width:0;overflow-wrap:anywhere"><b>${i+1}. ${esc(t.tipo.toUpperCase())}${t.campanha?" · CAMPANHA":""}</b><br><small>${esc(desc)} · ${t.tempo==="fim"?"até terminar":(t.tempo||15)+" s"}</small></div>
+    const descCurta=String(desc).length>48?String(desc).slice(0,45)+"…":desc;
+    div.innerHTML=`<div style="min-width:0;overflow-wrap:anywhere"><b>${i+1}. ${esc(t.tipo.toUpperCase())}${t.campanha?" · CAMPANHA":""}</b><br><small>${esc(descCurta)} · ${t.tempo==="fim"?"até terminar":(t.tempo||15)+" s"}</small></div>
       <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap">
-        <button class="acao" data-edit="1" type="button">Editar</button>
-        <button class="acao" data-replace="1" type="button">Substituir</button>
         <button class="acao" data-move="-1" type="button" ${i===0?"disabled":""}>↑</button>
         <button class="acao" data-move="1" type="button" ${i===TELAS.length-1?"disabled":""}>↓</button>
         <button class="acao perigo" data-del="1" type="button" title="Excluir este item">Excluir</button>
       </div>`;
-    div.querySelector('[data-edit]').onclick=()=>editarTela(i,false);
-    div.querySelector('[data-replace]').onclick=()=>editarTela(i,true);
     div.querySelector('[data-move="-1"]').onclick=()=>moverTela(i,-1);
     div.querySelector('[data-move="1"]').onclick=()=>moverTela(i,1);
     div.querySelector('[data-del]').onclick=()=>{if(TELAS.length===1){alert("Mantenha ao menos uma tela.");return;}TELAS.splice(i,1);if(telaEmEdicao===i)telaEmEdicao=null;desenharSlides();};
     box.appendChild(div);
   });
-}
-function editarTela(i, substituir=false){
-  const t=TELAS[i]; telaEmEdicao=i;
-  $("#novoTipo").value=t.tipo;
-  $("#novoTempo").value=t.tempo==="fim"?20:(Number(t.tempo)||20);
-  $("#novoSrc").value=(t.tipo==="imagem"||t.tipo==="video"||t.tipo==="site")?(t.src||""):"";
-  $("#novoTitulo").value=t.titulo||"";
-  $("#novoTexto").value=t.texto||"";
-  $("#addTela").textContent=substituir?"Substituir esta tela":"Salvar edição desta tela";
-  $("#addTela").dataset.substituir=substituir?"1":"0";
-  document.querySelector('[data-pane="telas"]').scrollIntoView({block:"start",behavior:"smooth"});
 }
 function moverTela(i,d){const j=i+d;if(j<0||j>=TELAS.length)return;[TELAS[i],TELAS[j]]=[TELAS[j],TELAS[i]];desenharSlides();}
 function coletarEditor(){
@@ -881,23 +747,17 @@ function coletarEditor(){
     });
   });
 }
-async function aplicarAlteracoes(){
-  if(!editando||salvando||revisao===null)return false;
-  coletarEditor();if(!telasValidas(TELAS)){alert("Mantenha uma sequência válida.");return false;}
-  salvando=true;$("#salvarEditor").disabled=true;
-  try{
-    const payload={dados:clone(DADOS),telas:clone(TELAS),revision:revisao===null?1:revisao+1};
-    const rows=await api("/rest/v1/painel_estado?id=eq.1&revision=eq."+revisao,
-      {method:"PATCH",headers:{Prefer:"return=representation"},body:JSON.stringify(payload)});
-    if(!Array.isArray(rows)||!rows.length)throw new Error("Outra pessoa alterou o painel. Cancele e abra novamente antes de salvar.");
-    revisao=rows[0].revision;guardarCache(rows[0]);snapshotEditor=clone({dados:DADOS,telas:TELAS});
-    render();letreiro();montarTelas();atual=-1;mostrar(0);
-    // Notifica todas as janelas do mesmo navegador imediatamente.
-    // Outras TVs/dispositivos recebem a nova revisão pela consulta periódica ao Supabase.
-    avisarJanelas(revisao);
-    KA.syncStatus="Publicado no Supabase; atualização enviada às janelas";kaDiagnostico();return true;
-  }catch(e){alert("Não publicado: "+e.message);return false;}
-  finally{salvando=false;$("#salvarEditor").disabled=false;}
+function aplicarAlteracoes(){
+  coletarEditor();
+  render(); $("#upd").textContent="Atualizado em "+DADOS.atualizadoEm;
+  letreiro();
+  try{localStorage.setItem("painel-matr-2026",JSON.stringify({DADOS,TELAS, salvoEm:Date.now(),publicadoDados,publicadoTelas}));}catch(e){
+    alert("Não foi possível guardar os dados no navegador. A imagem pode ser muito grande; tente uma imagem menor.");
+  }
+  if("BroadcastChannel" in window){try{const bc=new BroadcastChannel("painel-matr-2026");bc.postMessage({DADOS,TELAS});bc.close();}catch(e){}}
+  // Reconstrói as telas e preserva o índice selecionado quando possível.
+  const idx=Math.max(0,Math.min(atual,TELAS.length-1));
+  montarTelas(); atual=-1; mostrar(idx);
 }
 function atualizarInfoCampanha(){
   const idx=TELAS.findIndex(t=>t.campanha);
@@ -915,13 +775,12 @@ $("#excluirImagemAnexada").addEventListener("click",()=>{
   $("#campSrc").value="";
   $("#campStatus").textContent="Imagem anexada removida do formulário.";
 });
-$("#excluirCampanhaAtual").addEventListener("click",async()=>{
+$("#excluirCampanhaAtual").addEventListener("click",()=>{
   const idx=TELAS.findIndex(t=>t.campanha);
   if(idx<0){alert("Não há campanha publicada para excluir.");return;}
   if(!confirm("Deseja excluir a campanha publicada?"))return;
-  if(TELAS.length===1){alert("Mantenha ao menos uma tela.");return;}
   TELAS.splice(idx,1);
-  if(!await aplicarAlteracoes())return;
+  aplicarAlteracoes();
   desenharSlides();
   atualizarInfoCampanha();
   $("#campStatus").textContent="Campanha publicada excluída.";
@@ -965,7 +824,7 @@ document.querySelectorAll("#editor .tab").forEach(btn=>btn.addEventListener("cli
   document.querySelectorAll("#editor .pane").forEach(x=>x.classList.toggle("sel",x.id==="pane-"+btn.dataset.pane));
 }));
 $("#addSegmento").addEventListener("click",()=>{DADOS.segmentos.push({nome:"Novo segmento",meta:0,realizado:0,somaNoTotal:false});desenharSegmentos();});
-$("#addCampanha").addEventListener("click",async()=>{
+$("#addCampanha").addEventListener("click",()=>{
   const nome=$("#campNome").value.trim()||"Campanha atual";
   const src=campanhaDataUrl||$("#campSrc").value.trim();
   if(!src){alert("Anexe uma imagem ou informe um endereço de imagem.");return;}
@@ -974,58 +833,27 @@ $("#addCampanha").addEventListener("click",async()=>{
   const tempo=Math.max(1,Math.floor(Number($("#campTempo").value)||30));
   const nova={tipo:"imagem",tempo,src,cheia:$("#campCheia").checked,campanha:nome};
   TELAS.unshift(nova);
-  if(!await aplicarAlteracoes())return;
+  aplicarAlteracoes();
   $("#campNome").value="";$("#campSrc").value="";$("#campArquivo").value="";
   campanhaDataUrl="";$("#campPreview").removeAttribute("src");$("#campPreview").style.display="none";
   $("#campStatus").textContent=`Campanha publicada. Será exibida por ${tempo} segundos e depois o painel avançará automaticamente para a próxima tela.`;
   desenharSlides(); atualizarInfoCampanha();
   // A nova campanha entra imediatamente em exibição.
-  const pos=TELAS.indexOf(nova); mostrar(pos);
+  const pos=TELAS.indexOf(nova); montarTelas(); mostrar(pos);
 });
-function limparFormularioTela(){
-  telaEmEdicao=null;
-  $("#novoSrc").value="";$("#novoTitulo").value="";$("#novoTexto").value="";
-  $("#addTela").textContent="+ Adicionar tela à apresentação";
-  $("#addTela").dataset.substituir="0";
-}
-$("#addTela").addEventListener("click",()=>{
-  const tipo=$("#novoTipo").value, tempo=Math.max(1,Number($("#novoTempo").value)||20);
-  const t={tipo,tempo};
-  if(tipo==="imagem"||tipo==="video"||tipo==="site"){
-    t.src=$("#novoSrc").value.trim();
-    if(!t.src){alert("Informe o arquivo ou URL para esta tela.");return;}
-    t.cheia=true;
-  }
-  if(tipo==="aviso"){t.titulo=$("#novoTitulo").value.trim()||"Aviso";t.texto=$("#novoTexto").value.trim();}
-  const idx=telaEmEdicao;
-  if(tipo==="painel"&&TELAS.some((x,i)=>x.tipo==="painel"&&i!==idx)){alert("O painel de gráficos já está na sequência.");return;}
-  if(idx!==null && idx>=0 && idx<TELAS.length){
-    const antiga=TELAS[idx]; if(antiga.campanha)t.campanha=antiga.campanha;
-    TELAS[idx]=t;
-  }else TELAS.push(t);
-  limparFormularioTela();desenharSlides();
-});
-$("#salvarEditor").addEventListener("click",async()=>{
-  if(!await aplicarAlteracoes())return;
+$("#salvarEditor").addEventListener("click",()=>{
+  aplicarAlteracoes();
   fecharEditor();
-  // O vídeo auxiliar não é reiniciado ao salvar.
+  // Mantém a apresentação ativa após salvar, sem reexibir a tela de início.
   acordado();
 });
 function gerarHTMLAtualizado(){
   coletarEditor();
-  const copia=document.documentElement.cloneNode(true);
-  copia.querySelector("#keepalive").removeAttribute("src");
-  copia.querySelector("#iniciar").hidden=true;
-  copia.querySelector("#kaDiag").hidden=true;
-  copia.querySelector("#editor").classList.remove("aberto");
-  const palco=copia.querySelector("#telas"), painel=copia.querySelector("#tela-painel");
-  painel.className="tela";palco.replaceChildren(painel);
-  copia.querySelector("#painelReserva")?.remove();
-  let html=copia.outerHTML;
+  let html=htmlBaseLimpo;
   const substituir=(a,b,obj)=>{
     const ini=html.indexOf(a), fim=html.indexOf(b);
     if(ini<0||fim<0)return;
-    html=html.slice(0,ini+a.length)+"\n"+JSON.stringify(obj,null,2).replace(/</g,"\\u003c")+"\n"+html.slice(fim);
+    html=html.slice(0,ini+a.length)+"\n"+JSON.stringify(obj,null,2)+"\n"+html.slice(fim);
   };
   substituir("/*==DADOS-INICIO==*/","/*==DADOS-FIM==*/",DADOS);
   substituir("/*==TELAS-INICIO==*/","/*==TELAS-FIM==*/",TELAS);
@@ -1037,27 +865,35 @@ $("#baixarHTML").addEventListener("click",()=>{
   a.href=url;a.download="painel-institucional-atualizado.html";a.click();
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 });
-// Cache somente de dados confirmados pelo servidor, para funcionamento offline.
-try{const row=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");if(row?.dados?.segmentos&&telasValidas(row.telas)){Object.assign(DADOS,row.dados);TELAS.splice(0,TELAS.length,...row.telas);}}catch(e){}
-
-function iniciar(){
-  $("#logoImg").src=LOGO_BRANCO;
-  document.documentElement.style.setProperty("--zoom",AJUSTES.zoom||1);
-  // Compatibilidade com versões antigas que gravavam a arte embutida no estado.
-  TELAS.forEach(t=>{if(t.src===ARTE_NATAL)t.src="NATAL";});
-  const keep=$("#keepalive");keep.muted=true;keep.volume=0;keep.loop=true;
-  KA.ready=true;KA.lastAdvance=performance.now();
-  keep.addEventListener("timeupdate",kaAvanco);
-  keep.addEventListener("playing",()=>{KA.blocked=false;KA.lastAdvance=performance.now();$("#iniciar").hidden=true;kaMediaSession();kaDiagnostico();});
-  keep.addEventListener("ended",()=>{try{keep.currentTime=0;}catch(e){}kaPlay();});
-  keep.addEventListener("error",()=>{kaErro("Vídeo auxiliar",new Error(keep.error?.message||"Falha de mídia"));kaDiagnostico();});
-  keep.src=VIDEO_KEEPALIVE;
-  montarTelas();mostrar(0);tick();setInterval(tick,1000);letreiro();acordado();kaDiagnostico();
-  if(modoDiag)setInterval(kaDiagnostico,1000);
-  atualizarDados();
-  // O ciclo normal da apresentação permanece independente do vídeo auxiliar.
+if("BroadcastChannel" in window){
+  const canal=new BroadcastChannel("painel-matr-2026");
+  canal.onmessage=e=>{if(!editando&&e.data?.DADOS?.segmentos)aplicarRecebido(e.data.DADOS,e.data.TELAS);};
 }
+window.addEventListener("storage",e=>{
+  if(editando||e.key!=="painel-matr-2026"||!e.newValue)return;
+  try{const x=JSON.parse(e.newValue);if(x?.DADOS?.segmentos)aplicarRecebido(x.DADOS,x.TELAS);}catch(err){}
+});
+try{
+  const salvo=JSON.parse(localStorage.getItem("painel-matr-2026")||"null");
+  if(salvo?.DADOS?.segmentos){
+    if(salvo.publicadoDados===publicadoDados)Object.assign(DADOS,salvo.DADOS);
+    if(salvo.publicadoTelas===publicadoTelas && Array.isArray(salvo.TELAS)&&salvo.TELAS.length)TELAS.splice(0,TELAS.length,...salvo.TELAS);
+  }
+}catch(e){}
 
+let htmlBaseLimpo;
+function iniciar(){
+  htmlBaseLimpo=document.documentElement.outerHTML;
+  $("#logoImg").src = LOGO_BRANCO;
+  document.documentElement.style.setProperty("--zoom", AJUSTES.zoom || 1);
+  const keep=$("#keepalive");
+  keep.muted=true; keep.volume=0; keep.loop=true; keep.src=VIDEO_KEEPALIVE;
+  ultimoAvanco=performance.now();
+  keep.addEventListener("playing",()=>{ultimoAvanco=performance.now();mediaAtiva();if(gesto&&!keep.muted){liberado=true;$("#iniciar").style.display="none";}});
+  keep.addEventListener("ended",()=>{tocarAuxiliar();});
+  montarTelas(); render(false); mostrar(0); tick(); setInterval(tick,1000); letreiro(); acordado();
+
+}
 </script>
 
 <!-- Arquivos embutidos (não editar): vídeo anti-ociosidade e arte de Natal -->
